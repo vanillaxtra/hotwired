@@ -1,0 +1,5 @@
+prefix: "<#FFAA00>Hotwired <dark_gray>» "
+no-permission: "<red>No permission."
+usage: "<red>Usage: /hotwired \\<list|chest|info|reload|enable|disable|load|unload|apply|check|update|undo|find|install>"
+unknown-plugin: "<red>No plugin called <yellow><name></yellow>."
+busy: "<red>Another operation is still running."

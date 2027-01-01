@@ -1,0 +1,16 @@
+name: Hotwired
+version: '${version}'
+main: dev.vanillaxtra.hotwired.HotwiredPlugin
+api-version: '1.21'
+author: vanillaxtra
+description: Reload, update, load and unload plugins while the server runs.
+
+commands:
+  hotwired:
+    description: Manage plugins live.
+    aliases: [hw, hotwire]
+
+permissions:
+  hotwired.admin:
+    description: Full access. Loading a jar runs its code, so only give this to people you trust with the server.
+    default: op

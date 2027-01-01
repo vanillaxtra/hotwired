@@ -1,0 +1,45 @@
+config_version: 1.0.0
+
+# Plugins that are never swapped live. Their updates wait for the next restart.
+restart-only:
+  - ProtocolLib
+  - packetevents
+  - ViaVersion
+  - ViaBackwards
+  - ViaRewind
+  - GrimAC
+  - LuckPerms
+  - Geyser-Spigot
+  - floodgate
+  - FastAsyncWorldEdit
+  - Nexo
+  - ItemsAdder
+  - ModelEngine
+  - voicechat
+  - voicechat-discord
+  - Veinminer_Enchantment
+
+# Plugins that only accept add-ons while they start, such as WorldGuard with its flags. Loading or reloading an
+# add-on restarts these with it. Exact names.
+start-together:
+  - WorldGuard
+  - Skript
+
+# Reload datapacks after changing plugins. Needed for Brigadier commands, and to free old code.
+# Turning it off avoids a short pause on servers with large datapacks.
+reload-data: true
+
+# After unloading, force a garbage collection and warn if the old code is still in memory.
+# The collection can pause a large server for a moment.
+leak-check: true
+
+# Shut down threads and clear per-thread caches an unloaded plugin left behind, so its old code can be freed.
+stop-leftover-threads: true
+
+# Apply jars dropped into plugins/update/ as soon as they appear, when safe.
+auto-apply-updates: false
+
+modrinth:
+  enabled: true
+  # Allow "/hotwired install <slug>" to download new plugins.
+  allow-install: true
