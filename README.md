@@ -1,73 +1,128 @@
-# Hotwired
+![Hotwired](https://raw.githubusercontent.com/vanillaxtra/hotwired/refs/heads/main/assets/banner.png)
 
-Reload, update, load and unload plugins while a Paper server is running.
-When a swap isn't safe, it says so and leaves it for the next restart.
+![Version](https://img.shields.io/badge/version-1.0.0-E60C00.svg)
+![Platform](https://img.shields.io/badge/Paper-1.21.11%2B-5A5A5A.svg)
+![Java](https://img.shields.io/badge/Java-21%2B-orange.svg)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
-Needs Paper 1.21.11 or newer (tested on 1.21.11 and 26.3) and Java 21+.
-It runs ordinary Spigot and Bukkit plugins, but the server itself must be Paper, not Spigot.
+**Install, update, reload and remove plugins without restarting your server.** Type `/hotwire` and do it all from a menu in the game. Players don't need a mod.
 
-## Install
-Put the jar in `plugins/` and restart once. Then use `/hotwired` (alias `/hw`).
+![The main menu](https://raw.githubusercontent.com/vanillaxtra/hotwired/refs/heads/main/assets/home.png)
+
+---
+
+# Get plugins without leaving the game
+
+Browse the most popular plugins on Modrinth, pick a category, or search by name. Ones you already have get a green tick.
+
+![Popular plugins with their download counts](https://raw.githubusercontent.com/vanillaxtra/hotwired/refs/heads/main/assets/browse.png)
+
+* **See what you get first:** every page shows the version, the author and anything else it has to install
+* **Pick any version:** choose an older one before installing, or switch later
+* **Search as you type:** `/hw find` shows results with every key
+* **Checked downloads:** each file has to match Modrinth's checksum before it is used
+
+![The page of a plugin, with its install button](https://raw.githubusercontent.com/vanillaxtra/hotwired/refs/heads/main/assets/install.png)
+
+---
+
+# Update without the risk
+
+* **Bad updates are undone:** if the new version doesn't start, or stops a plugin that needs it, the old one is put back by itself
+* **Go back in one click:** the version you had before is always one button away
+* **Watches for errors:** if a plugin logs an error in the first minute after an update, admins get a message with an undo button
+* **Nothing is lost:** old jars are kept in `plugins/Hotwired/backups/`
+
+![A plugin's page, with the button to go back to the last version](https://raw.githubusercontent.com/vanillaxtra/hotwired/refs/heads/main/assets/manage.png)
+
+Have a jar of your own? Drop it in `plugins/update/` and run `/hw apply`.
+
+---
+
+# Know before you reload
+
+We tested **497 plugins**, and the menu shows you the result for each one:
+
+![Installed plugins, coloured by how they did in the tests](https://raw.githubusercontent.com/vanillaxtra/hotwired/refs/heads/main/assets/plugins.png)
+
+* **Green:** reloads live
+* **Yellow:** reloads live, but can log an error
+* **Red:** needs a restart
+* **White:** not tested yet. Point at **Why?** on its page to see what was found in the jar
+
+Tests used one version of each plugin, so a newer one can behave differently.
+
+---
+
+# Also included
+
+| | |
+|---|---|
+| **History** | See what changed and when, in the menu or in `plugins/Hotwired/history.log` |
+| **Dependencies** | Plugins that need each other restart together, in the right order |
+| **Cleanup** | Removes the commands, permissions, recipes, boss bars and threads a plugin leaves behind |
+| **Memory check** | Tells you if old code is still in memory after a change |
+| **Paper plugins** | Loads `paper-plugin.yml` plugins too, which Paper normally refuses while running |
+| **Old clients** | Players before 1.21.6 get a chest menu instead |
+
+---
+
+# Get started
+
+1. Put the jar in `plugins/` and restart once.
+2. Type `/hotwire`.
+
+---
 
 ## Commands
-Permission: `hotwired.admin` (default op). Loading a jar runs its code, so give it out carefully.
 
-| Command | What it does |
-|---|---|
-| `/hw` or `/hotwire` | Menu with buttons (in game) or list (console) |
-| `/hw chest` | The older chest menu. Clients before 1.21.6 get it automatically |
-| `/hw info <plugin>` | Whether it can be swapped, and what reloads with it |
-| `/hw reload <plugin>` | Unload and load it again, with everything that depends on it |
-| `/hw reload` | Re-read Hotwired's own config |
-| `/hw apply [plugin]` | Swap in jars waiting in `plugins/update/` |
-| `/hw unload <plugin>` | Stop it until the next restart |
-| `/hw disable <plugin>` | Stop it and keep it off (renames the jar to `.jar.disabled`) |
-| `/hw load <name>` / `enable` | Start a jar that isn't running |
-| `/hw check` | Look for newer versions on Modrinth (matched by file hash) |
-| `/hw update <plugin>` | Download that update and apply it |
-| `/hw undo <plugin>` | Go back to the version you had before the last change. Again returns to the newer one |
-| `/hw find <text>` | Search Modrinth, with suggestions as you type |
-| `/hw install <modrinth-slug> [version]` | Download a new plugin and what it requires, and load them |
+All start with `/hotwired`, `/hotwire` or `/hw`.
 
-## The menu
-`/hotwire` opens real buttons, no client mod needed. The first screen shows how many plugins run, how many have
-updates, and what changed last.
-- **My plugins:** reload, update, change version, go back to the last one, stop or turn off.
-- **Get plugins:** popular ones from Modrinth, by category or search. You see what an install brings in before you agree.
-- **History:** the last changes, also in `plugins/Hotwired/history.log`.
+| Command | Description |
+|---------|-------------|
+| *(nothing)* | Open the menu, or list the plugins in the console |
+| `find <text>` | Search Modrinth, with suggestions as you type |
+| `install <modrinth-slug> [version]` | Download a plugin and what it needs, and load them |
+| `check` | Look for newer versions on Modrinth |
+| `update <plugin>` | Download that update and apply it |
+| `undo <plugin>` | Go back to the version you had before the last change. Again returns to the newer one |
+| `reload <plugin>` | Reload it, with everything that depends on it |
+| `apply [plugin]` | Swap in jars waiting in `plugins/update/` |
+| `unload <plugin>` | Stop it until the next restart |
+| `disable <plugin>` | Stop it and keep it off |
+| `load <name>` | Start a jar that isn't running |
+| `info <plugin>` | See if it can be swapped, and what reloads with it |
+| `list`, `chest` | List the plugins, or open the chest menu |
+| `reload` | Reload Hotwired's own config |
 
-The game only sends a menu's search box when you press a button, so for results while you type use `/hw find`.
-Installing can be turned off with `modrinth.allow-install` in `config.yml`.
+---
 
-## Updating a plugin
-Drop the new jar in `plugins/update/` and run `/hw apply`. The old jar is kept in
-`plugins/Hotwired/backups/`. If the new one fails to enable, or a plugin that
-needs it does, the old one is put back.
+## Permissions
 
-For a minute after an update, Hotwired watches for errors from that plugin and the ones that restarted with it.
-If there is one, admins get a message with an undo button.
+| Permission | Default | Description |
+|------------|---------|-------------|
+| `hotwired.admin` | OP | Use the menu and every command. Loading a jar runs its code, so only give this to people you trust |
 
-## What the colours mean
-- **Green:** tested, and reloads live.
-- **Yellow:** tested, and reloads live but can log an error.
-- **Red:** needs a restart.
-- **White:** not tested yet. Point at "Why?" to see what was found in its jar.
+---
 
-Tests were done with one version of each plugin, so a newer one can behave differently. After a swap, Hotwired warns
-if the old code is still in memory. That means restart when convenient.
+## Good to know
 
-## Limits
-- A plugin already running doesn't hook a soft dependency loaded after it. `/hw reload` that plugin.
-- Some plugins can't be swapped at all, and are restart-only by default (`restart-only` in `config.yml`).
-  What was found with popular plugins is in `docs/sweep-bugs.md`.
-- Plugins that keep their own references to another plugin, without declaring a dependency, keep the old one.
-- A plugin's in-memory state is lost unless it saves it when disabled.
-- A data reload runs after each change (`reload-data`), which can pause servers with large datapacks.
-- New config keys from a Hotwired update are not written into your existing `config.yml`; defaults apply.
+* **Not every plugin can do this.** Ones that add enchantments or make their own worlds need a restart. Hotwired won't swap the ones it knows are unsafe. Edit `restart-only` in `config.yml` to add your own.
+* **Keep backups.** Try big changes on a test server first.
+* **It can pause the server for a moment.** Each change reloads datapacks, so large ones take longer. Turn this off with `reload-data: false`.
+* **Unsaved data is lost** if a plugin doesn't save when it stops, just like with a restart that goes wrong.
+* **Hooks need a reload.** A running plugin doesn't notice one you add later. Reload it and it will.
+* **Privacy:** hashes of your plugin files are sent to modrinth.com to find updates. Turn this off with `modrinth.enabled: false`. To only stop installs, use `modrinth.allow-install: false`.
+* **Needs Paper.** It runs Spigot and Bukkit plugins, but doesn't work on a Spigot server.
+
+---
 
 ## Tested plugins
-Each was loaded, used, reloaded, unloaded and loaded again on a running Paper 1.21.11 server with a player online.
-"Works" means no errors and no old code left behind. It doesn't mean every feature was tried.
+
+Each one was loaded, used, reloaded, unloaded and loaded again on a running Paper 1.21.11 server with a player online. "Works" means no errors and no old code left behind, not that every feature was tried.
+
+<details>
+<summary><b>Show all 497 plugins</b></summary>
 
 <!-- plugins:start -->
 497 plugins. ✅ Works: 359, 🟡 Works, old code stays: 52, 🟡 Works, logs errors: 19, 🔴 Needs a restart: 23, ⚪ Doesn't run on the test server: 44.
@@ -572,6 +627,10 @@ Each was loaded, used, reloaded, unloaded and loaded again on a running Paper 1.
 | ZNPCsPlus | GitHub | 🔴 Needs a restart | Can't start while players are online |
 | ZombieApocalypse | SpigotMC | ✅ Works |  |
 <!-- plugins:end -->
+
+</details>
+
+---
 
 ## Build
 ```
